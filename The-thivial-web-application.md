@@ -189,6 +189,8 @@ I would like to say a few words about the application code.
 - In the derived class, you must override the Init function. At this point, all http handlers are added, and you can add any other initialization of your own components.
 - All handlers take two parameters: a const reference to the request package and a non constant reference to the response package. In the future, you will not do this. Everything will be easier.
 
+Thus, you have a full-featured multi-threaded web server with an REST-like API, for simple data caching.
+
 **All the code you will find in the example** 
 [trivial_web_service](https://github.com/tdv/mif/tree/master/examples/_doc/chapters/chapter1/trivial_web_service)
 
