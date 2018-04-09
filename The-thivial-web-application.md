@@ -31,7 +31,7 @@ In the source file src/main.cpp you can see a simple application. This applicati
 
 But I promised to create a web service
 Well. Open the source file src/main.cpp and enter the following code^
----cpp
+```cpp
 // STD
 #include <map>
 #include <mutex>
