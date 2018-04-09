@@ -1,4 +1,4 @@
-# MIF - a base backend framework for a web-applications on C++
+# MIF is a C++ web-application framework designed for the backend development.
 
 **Chapters**
 - [The thivial web-application](https://github.com/tdv/mif/wiki/The-thivial-web-application)
