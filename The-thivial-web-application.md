@@ -147,7 +147,46 @@ make
 The service has an API to get / set / delete a value and clear all values
 Tests:
 ```bash
+curl -is "http://localhost:55555/set?key=my_test_key" -d 'My any test string value.'
+HTTP/1.1 200 OK
+Date: Mon, 09 Apr 2018 21:44:34 GMT
+Content-Length: 0
+Content-Type: text/html; charset=ISO-8859-1
 
+curl -is "http://localhost:55555/get?key=my_test_key"
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Date: Mon, 09 Apr 2018 21:45:14 GMT
+Content-Length: 25
+
+My any test string value.
+
+curl -is "http://localhost:55555/del?key=my_test_key"
+HTTP/1.1 200 OK
+Date: Mon, 09 Apr 2018 21:45:43 GMT
+Content-Length: 0
+Content-Type: text/html; charset=ISO-8859-1
+
+curl -is "http://localhost:55555/clean"
+HTTP/1.1 200 OK
+Date: Mon, 09 Apr 2018 21:46:14 GMT
+Content-Length: 0
+Content-Type: text/html; charset=ISO-8859-1
+
+curl -is "http://localhost:55555/get?key=my_test_key"
+HTTP/1.1 405 Method not allowed for this uri
+Connection: close
+Date: Mon, 09 Apr 2018 21:46:46 GMT
+Content-Length: 0
+Content-Type: text/html; charset=ISO-8859-1
 ```
+
+Please take a look at the code. This is not the shortest of applications. But the created web service is very simple and located in the one source file.
+
+I would like to say a few words about the application code.
+- At the beginning of the file, you can see some of the included MIF headers.
+- The main application class inherited from a predefined HTTP server application class.
+- In the derived class, you must override the Init function. At this point, all http handlers are added, and you can add any other initialization of your own components.
+- All handlers take two parameters: a const reference to the request package and a non constant reference to the response package. In the future, you will not do this. Everything will be easier.
 
 // TODO: continue about http echo-server
