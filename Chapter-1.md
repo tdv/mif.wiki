@@ -1,6 +1,6 @@
 # The thivial web-application
 
-In this chapter, we will consider a trivial web-application. The chapter will be the basis for a easy going  understanding of the process of creating your own web-applications. I'll try to build two simple applications^
+In this chapter, we will consider a trivial web-application. The chapter will be the basis for a easy going  understanding of the process of creating your own web-applications. I'll try to build two simple applications:
 - simple web service that works like a cache
 - simple http echo-server
 
