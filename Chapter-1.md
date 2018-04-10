@@ -29,8 +29,8 @@ In the source file src/main.cpp you can see a simple application. This applicati
 - show version information and help
 - run in daemon mode
 
-But I promised to create a web service. 
-Well. Open the source file src/main.cpp and enter the following code^
+But I promised to create a web service.  
+Well. Open the source file src/main.cpp and enter the following code:
 ```cpp
 // STD
 #include <map>
@@ -143,7 +143,7 @@ cmake ..
 make
 ../bin/trivial_web_service
 ```
-The service has an API to get / set / delete a value and clear all values
+The service has an API to get / set / delete a value and clear all values.  
 Tests:
 ```bash
 curl -is "http://localhost:55555/set?key=my_test_key" -d 'My any test string value.'
