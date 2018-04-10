@@ -1,8 +1,8 @@
 # MIF is a C++ web-application backend framework.
 
 **Chapters**
-- [The thivial web-application](https://github.com/tdv/mif/wiki/The-thivial-web-application)
-- [Simple web service](https://github.com/tdv/mif/wiki/Simple-web-service)
-- [Web service. Parameters processing](https://github.com/tdv/mif/wiki/Web-service.-Parameters-processing)
-- [Web service. Content processing](https://github.com/tdv/mif/wiki/Web-service.-Content-processing)
-- [Web service. Additional](https://github.com/tdv/mif/wiki/Web-service.-Additional)
+- [Chapter 1. The thivial web-application](https://github.com/tdv/mif/wiki/Chapter-1)
+- [Chapter 2. Simple web service](https://github.com/tdv/mif/wiki/Chapter-2)
+- [Chapter 3. Web service. Parameters processing](https://github.com/tdv/mif/wiki/Chapter-3)
+- [Chapter 4. Web service. Content processing](https://github.com/tdv/mif/wiki/Chapter-4)
+- [Chapter 5. Web service. Additional](https://github.com/tdv/mif/wiki/Chapter-5)
