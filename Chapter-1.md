@@ -29,7 +29,7 @@ In the source file src/main.cpp you can see a simple application. This applicati
 - show version information and help
 - run in daemon mode
 
-But I promised to create a web service
+But I promised to create a web service. 
 Well. Open the source file src/main.cpp and enter the following code^
 ```cpp
 // STD
