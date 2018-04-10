@@ -71,7 +71,27 @@ A few words about the code:
 
 Run service:
 ```bash
+./simple_web_service
 ```
+
 Tests:
 ```bash
+curl -is "http://localhost:55555/echo" -d "Test data."
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Date: Tue, 10 Apr 2018 22:19:52 GMT
+Content-Length: 31
+
+Echo from server: "Test data."
+
+curl -is "http://localhost:55555/echo/stat"
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Date: Tue, 10 Apr 2018 22:20:42 GMT
+Content-Length: 25
+
+Count of echo-request: 1
 ```
+
+**All the code you will find in the example** 
+[simple_web_service](https://github.com/tdv/mif/tree/master/examples/_doc/chapters/chapter2/simple_web_service)
