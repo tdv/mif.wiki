@@ -9,8 +9,8 @@ To create your own MIF-based application, you can try using a template. The appl
 - copy the template folder to the desired location
 - open and edit the cmake build script
 - make the build directory
-- enter the code of web service
-- build the first application
+- enter code of the web service
+- build application
 - run and test it
 - enjoy your work :)
 
@@ -20,7 +20,7 @@ cp -r mif/template/ ./trivial_web_service
 cd trivial_web_service
 mkdir build
 ```
-Edit the the build script:
+Edit the build script:
 - open CMakeLists.txt and find 'project(my_app)'
 - change the project name to 'trivial_web_service'
 - save changes
