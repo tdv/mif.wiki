@@ -195,4 +195,93 @@ Thus, you have a full-featured multi-threaded web server with an REST-like API, 
 [trivial_web_service](https://github.com/tdv/mif/tree/master/examples/_doc/chapters/chapter1/trivial_web_service)
 
 # Simple HTTP echo-server
-// TODO: continue about http echo-server
+
+A fully-featured framework is a good basis for easy application building. However, sometimes you only need to use the http server component, for example, to embed into another application. The following code is a simple HTTP server with two handlers for creating an echo from an input request and calculating the number of echo-request requests.
+
+The application can be created similarly to the previous one (clone, copy, mkdir, edit the source code and build script)
+```cpp
+// STD
+#include <atomic>
+#include <cstdlib>
+#include <iostream>
+#include <string>
+
+// MIF
+#include <mif/common/unused.h>
+#include <mif/net/http/server.h>
+
+int main(int argc, char const **argv)
+{
+    try
+    {
+        if (argc != 4)
+        {
+            std::cout << "Usage: ./http_echo_server <host> <port> <workers>" << std::endl;
+            std::cout << "For example: ./http_echo_server 0.0.0.0 55555 8" << std::endl;
+            return EXIT_FAILURE;
+        }
+
+        std::atomic_size_t counter{0};
+
+        Mif::Net::Http::Server server{argv[1], argv[2], static_cast<std::uint16_t>(std::stoi(argv[3])),
+                {Mif::Net::Http::Method::Type::Post},
+                {
+                    {
+                        "/echo", [&] (Mif::Net::Http::IInputPack const &req, Mif::Net::Http::IOutputPack &resp)
+                        {
+                            auto data = req.GetData();
+                            resp.SetData(std::move(data));
+                            ++counter;
+                        }
+                    },
+                    {
+                        "/stat", [&] (Mif::Net::Http::IInputPack const &req, Mif::Net::Http::IOutputPack &resp)
+                        {
+                            Mif::Common::Unused(req);
+                            auto const value = "Counter: " + std::to_string(counter) + "\n";
+                            resp.SetData({std::begin(value), std::end(value)});
+                        }
+                    }
+                }
+            };
+
+        Mif::Common::Unused(server);
+
+        std::cout << "Press any 'Enter' for quit." << std::endl;
+        std::cin.get();
+    }
+    catch (std::exception const &e)
+    {
+        std::cerr << "Error: " << e.what();
+        return EXIT_FAILURE;
+    }
+    return EXIT_SUCCESS;
+}
+```
+Run server:
+```bash
+./http_echo_server 0.0.0.0 55555 8
+```
+Tests:
+```bash
+curl -is -X POST "http://localhost:55555/echo" -d 'Test data.'
+HTTP/1.1 200 OK
+Date: Tue, 10 Apr 2018 09:16:34 GMT
+Content-Length: 10
+Content-Type: text/html; charset=ISO-8859-1
+
+Test data.
+
+curl -is -X POST "http://localhost:55555/stat"
+HTTP/1.1 200 OK
+Date: Tue, 10 Apr 2018 09:24:42 GMT
+Content-Length: 11
+Content-Type: text/html; charset=ISO-8859-1
+
+Counter: 1
+```
+
+This is a very simple application in which you completely control the code. But this is not for creating systems based on microservices. This is for simple tasks, for example, for embedding in existing applications.
+
+**All the code you will find in the example** 
+[trivial_web_service](https://github.com/tdv/mif/tree/master/examples/_doc/chapters/chapter1/http_echo_server)
