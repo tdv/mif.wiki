@@ -67,6 +67,7 @@ A few words about the code:
 - By default, all handlers can return types that can be written to std::ostream. But you can use serialization in json, xml, and so on. This will be considered next time. However, if you do not need to return data, you can use void as the returning type.
 - Arguments of handlers can not be of arbitrary type. In the following chapters, all types of arguments of handlers will be considered. These types are intended for parsing URLs, processing of http headers and deserialize the request body.
 - All handlers must be created in the Init method. And another initialization of your own components should be performed in this method.  
+- In the Init method, you can add a lot of resources. And each of the resources can be route by a subpaths for handling. Use AddHandler for this in the constructor of the service class.
 
 Run service:
 ```bash
