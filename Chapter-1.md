@@ -251,7 +251,7 @@ int main(int argc, char const **argv)
     }
     catch (std::exception const &e)
     {
-        std::cerr << "Error: " << e.what();
+        std::cerr << "Error: " << e.what() << std::endl;
         return EXIT_FAILURE;
     }
     return EXIT_SUCCESS;
@@ -283,4 +283,5 @@ Counter: 1
 This is a very simple application in which you completely control the code. But this is not for creating systems based on microservices. This is for simple tasks, for example, for embedding in existing applications.
 
 **All the code you will find in the example** 
-[trivial_web_service](https://github.com/tdv/mif/tree/master/examples/_doc/chapters/chapter1/http_echo_server)
+[http_echo_server](https://github.com/tdv/mif/tree/master/examples/_doc/chapters/chapter1/http_echo_server)
+And you can see one more in the [http_echo_server](https://github.com/tdv/mif/tree/master/examples/http_echo_server) example.
