@@ -112,6 +112,7 @@ This class allows you to do a lot of interesting things. And this class already 
 - date and time types from boost::posix_time.  
 
 In addition you can create your own URL parameter parser.  
+
 The following code demonstrates how to work with date and time types from the boost library.
 ```cpp
 using Date = boost::posix_time::ptime::date_type;
