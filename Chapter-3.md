@@ -235,3 +235,10 @@ Resource: /echo/text
 	Total: 1
 	Bad: 0
 ```
+Stop service
+```bash
+sudo killall -w advanced_echo_service
+```
+
+**All the code you will find in the example** 
+[advanced_echo_service](https://github.com/tdv/mif/tree/master/examples/_doc/chapters/chapter3/advanced_echo_service)
