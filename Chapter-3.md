@@ -94,7 +94,7 @@ Parameters of all handlers are not arbitrary. Each of the parameters can be one 
 These are the classes defined in the WebService class. The next part of the chapter will be to consider each of classes
 
 ## Content
-// TODO:
+This class is intended to extract data from the body of the http request. The chapter considers a very simple example demonstrating the extraction of data from the body of the http request as raw string. But this class can be used in more complex solutions. For example, to extract data from the body and automatically convert to one of the user-defined reflectable structures. Working with reflectable user-defined data structures will be considered in the next chapter. To extract the reflectable user-defined data structures, you can use any deserializer from any data formats. MIF allows you to use Json, Xml data serialization. But you can make your serialization in the needed for you data format.
 
 ## Headers
 // TODO:
@@ -103,7 +103,7 @@ These are the classes defined in the WebService class. The next part of the chap
 // TODO:
 
 ## Prm
-// TODO:
+This class allows you to do a lot of interesting things
 
 ## ParamPack
 // TODO:
