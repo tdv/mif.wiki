@@ -143,10 +143,13 @@ void AnyHandler(ParamPack<Phones> const &data)
 {
     if (!data)
         return;
+
     auto const &info = data.Get();
     MIF_LOG(Info) << "Name: " << info.name;
+
     if (!info.phones)
         return;
+
     for (auto const &i : info.phones.get())
         MIF_LOG(Info) << "Phone: " << I;
 }
