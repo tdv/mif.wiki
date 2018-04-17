@@ -129,4 +129,29 @@ curl "http://host:port/path/hadler?d=2018.04.22&t=14:55:33&ts=2018.04.22%2014:55
 ```
 
 ## ParamPack
-// TODO:
+The ParamPack class, intended for retrieve typed parameters from a URLs query, for example, as a reflectable user-defined data structure. This class can be used as an alternative way to use the Prm class with complex types.
+```cpp
+struct Phones
+{
+    std::string name;
+    boost::optional<std::list<std::string>> phones;
+};
+
+// Add information for reflection
+
+void AnyHandler(ParamPack<Phones> const &data)
+{
+    if (!data)
+        return;
+    auto const &info = data.Get();
+    MIF_LOG(Info) << "Name: " << info.name;
+    if (!info.phones)
+        return;
+    for (auto const &i : info.phones.get())
+        MIF_LOG(Info) << "Phone: " << I;
+}
+```
+Call handler:
+```bash
+curl "http://host:port/path/hadler?name=John&phones=(212)xxx-xxx;(212)yyy-yyyy"
+```
