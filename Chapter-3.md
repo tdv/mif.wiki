@@ -111,7 +111,8 @@ This class allows you to do a lot of interesting things. And this class already 
 - containers such as std::list, std::vector, std::set (without complex value types for containers similar to std::map). As a delimiter for the values ​​of the container elements in the URL, you must use semicolon.
 - date and time types from boost::posix_time.  
 
-In addition you can create your own URL parameter parser.
+In addition you can create your own URL parameter parser.  
+The following code demonstrates how to work with date and time types from the boost library.
 ```cpp
 using Date = boost::posix_time::ptime::date_type;
 using Time = boost::posix_time::ptime::time_duration_type;
