@@ -1,2 +1,86 @@
 # Web service. Parameters processing
-// TODO:
+
+This chapter is a continuation of the previous chapter. This chapter will be considered mechanisms for parsing URL parameters and http-headers processing. Take a look at the following code
+```cpp
+class EchoService
+    : public Mif::Net::Http::WebService
+{
+public:
+    EchoService(std::string const &locationPrefix)
+    {
+        AddHandler(locationPrefix + "/text", this, &EchoService::EchoText);
+        AddHandler(locationPrefix + "/headers", this, &EchoService::EchoHeaders);
+        AddHandler(locationPrefix + "/params", this, &EchoService::EchoParams);
+        AddHandler(locationPrefix + "/prm", this, &EchoService::EchoPrm);
+        AddHandler(locationPrefix + "/stat", this, &EchoService::Stat);
+    }
+
+private:
+    std::string EchoText(Content<std::string> const &content)
+    {
+        return "Echo from server: \"" + content.Get() + "\"\n";
+    }
+
+    std::string EchoHeaders(Headers const &headers)
+    {
+        return "Echo from server:\n" + ToString(headers.Get()) + "\n";
+    }
+
+    std::string EchoParams(Params const &params)
+    {
+        return "Echo from server:\n" + ToString(params.Get()) + "\n";
+    }
+
+    std::string EchoPrm(Prm<std::string, Name("prm1")> const &prm1,
+                        Prm<int, Name("prm2")> const &prm2,
+                        Prm<std::set<std::string>, Name("prm3")> const &prm3)
+    {
+        if (!prm1)
+            throw std::invalid_argument{"No prm1."};
+        if (!prm2)
+            throw std::invalid_argument{"No prm2."};
+        if (!prm3)
+            throw std::invalid_argument{"No prm3."};
+        return "Echo from server:\n"
+                "\tPrm1: " + prm1.Get() + "\n"
+                "\tPrm2: " + std::to_string(prm2.Get()) + "\n"
+                "\tPrm3: (" + boost::algorithm::join(prm3.Get(), ",") + ")\n";
+    }
+
+    std::string Stat()
+    {
+        std::set<std::string> items;
+        auto const &stat = GetStatistics();
+        std::transform(std::begin(stat.resources), std::end(stat.resources),
+                std::inserter(items, std::begin(items)),
+                [] (typename std::decay<decltype(stat.resources)>::type::value_type const &i)
+                {
+                    std::string item = "Resource: " + i.first + "\n";
+                    item += "\tTotal: " + std::to_string(i.second.total) + "\n";
+                    item += "\tBad: " + std::to_string(i.second.bad) + "\n";
+                    return item;
+                }
+            );
+        return boost::algorithm::join(items, "\n");
+    }
+
+    std::string ToString(std::map<std::string, std::string> const &map) const
+    {
+        std::set<std::string> items;
+        std::transform(std::begin(map), std::end(map),
+                std::inserter(items, std::begin(items)),
+                [] (typename std::decay<decltype(map)>::type::value_type const &i)
+                {
+                    return i.first + ": " + i.second;
+                }
+            );
+        return boost::algorithm::join(items, "\n");
+    }
+};
+```
+This is a handler designed to demonstrate the capabilities of URL parameters processing and http-headers. This is not all of the web service code. The web service is similar to the code from the previous chapter and is not interesting here. The handler can return of:
+- plain text from the request body
+- all headers in json format
+- all URL query parameters in json format
+- some parameters that were parsed  and cast to particular types
+- statistics of the number of request made
