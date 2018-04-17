@@ -244,7 +244,7 @@ Resource: /echo/text
 	Total: 1
 	Bad: 0
 ```
-Stop service
+Service stopping
 ```bash
 sudo killall -w advanced_echo_service
 ```
