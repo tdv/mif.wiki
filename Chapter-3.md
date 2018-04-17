@@ -97,13 +97,36 @@ These are the classes defined in the WebService class. The next part of the chap
 This class is intended to extract data from the body of the http request. The chapter considers a very simple example demonstrating the extraction of data from the body of the http request as raw string. But this class can be used in more complex solutions. For example, to extract data from the body and automatically convert to one of the user-defined reflectable structures. Working with reflectable user-defined data structures will be considered in the next chapter. To extract the reflectable user-defined data structures, you can use any deserializer from any data formats. MIF allows you to use Json, Xml data serialization. But you can make your serialization in the needed for you data format.
 
 ## Headers
-// TODO:
+The Headers class is a simple class similar to boost::optional, which provides access to HTTP request headers like as map of strings. It can be used to simply search for one of the request headers you need.
 
 ## Params
-// TODO:
+Params is a simple class, similar to the Headers class and intended to simple access the parameters of a URL request. All parameters provided by the Params class can be obtained as strings without casting to the desired type.
 
 ## Prm
-This class allows you to do a lot of interesting things
+This class allows you to do a lot of interesting things. And this class already allows to extract  by name parameters from URLs with automatic casting to the desired type. This class works like boost::optional and can be used to process optional parameters. When you declare a parameter of type Prm, you must specify a particular type for casting and name of parameter. You can use the following types:
+- std::string
+- all integral types
+- a float pointing types
+- containers such as std::list, std::vector, std::set (without complex value types for containers similar to std::map). As a delimiter for the values ​​of the container elements in the URL, you must use semicolon.
+- date and time types from boost::posix_time. In addition you can create your own URL parameter parser.
+```cpp
+using Date = boost::posix_time::ptime::date_type;
+using Time = boost::posix_time::ptime::time_duration_type;
+using Timestamp = boost::posix_time::ptime;
+
+// ....
+
+void AnyHandler(Prm<Date, Name("d")> const &date,
+        Prm<Time, Name("t")> const &time,
+        Prm<Timestamp, Name("ts")> const &ts)
+{
+    // ...
+}
+```
+Call handler:
+```bash
+curl "http://host:port/path/hadler?d=2018.04.22&t=14:55:33&ts=2018.04.22%2014:55:33"
+```
 
 ## ParamPack
 // TODO:
