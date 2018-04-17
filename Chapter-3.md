@@ -84,3 +84,26 @@ This is a handler designed to demonstrate the capabilities of URL parameters pro
 - all URL query parameters in json format
 - some parameters that were parsed  and cast to particular types
 - statistics of the number of request made
+
+Parameters of all handlers are not arbitrary. Each of the parameters can be one of the following types:
+- Content
+- Headers
+- Params
+- Prm
+- ParamPack
+These are the classes defined in the WebService class. The next part of the chapter will be to consider each of classes
+
+## Content
+// TODO:
+
+## Headers
+// TODO:
+
+## Params
+// TODO:
+
+## Prm
+// TODO:
+
+## ParamPack
+// TODO:
