@@ -155,3 +155,83 @@ Call handler:
 ```bash
 curl "http://host:port/path/hadler?name=John&phones=(212)xxx-xxx;(212)yyy-yyyy"
 ```
+
+Well. Now we are ready to build, run and test the example as a whole. To build and run the example, you can use steps similar to the previous chapters.  
+Run service in daemon mode
+```bash
+./advanced_echo_service --daemon
+```
+**Note: **for more information about the program startup parameters, you can run the service with the --help option.  
+Tests:
+```bash
+curl -is "http://localhost:55555/echo/text" -d 'Test data.'
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Date: Tue, 17 Apr 2018 14:49:13 GMT
+Content-Length: 31
+
+Echo from server: "Test data."
+
+
+curl -is "http://localhost:55555/echo/headers" -H "My-User-Defined-Header: the test value of user-defined header."
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Date: Tue, 17 Apr 2018 14:50:40 GMT
+Content-Length: 139
+
+Echo from server:
+Accept: */*
+Host: localhost:55555
+My-User-Defined-Header: the test value of user-defined header.
+User-Agent: curl/7.47.0
+
+
+curl -is "http://localhost:55555/echo/params?prm1=value1&prm2=value2"
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Date: Tue, 17 Apr 2018 14:51:57 GMT
+Content-Length: 44
+
+Echo from server:
+prm1: value1
+prm2: value2
+
+
+curl -is "http://localhost:55555/echo/prm?prm1=string%20value&prm2=100500&prm3=1;2;3;4;5;6;7;8;9;0"
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Date: Tue, 17 Apr 2018 14:53:53 GMT
+Content-Length: 81
+
+Echo from server:
+	Prm1: string value
+	Prm2: 100500
+	Prm3: (0,1,2,3,4,5,6,7,8,9)
+
+
+curl -is "http://localhost:55555/echo/stat"
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Date: Tue, 17 Apr 2018 14:54:37 GMT
+Content-Length: 203
+
+Resource: /echo/headers
+	Total: 1
+	Bad: 0
+
+Resource: /echo/params
+	Total: 2
+	Bad: 0
+
+Resource: /echo/prm
+	Total: 1
+	Bad: 0
+
+Resource: /echo/stat
+	Total: 1
+	Bad: 0
+
+Resource: /echo/text
+	Total: 1
+	Bad: 0
+```
