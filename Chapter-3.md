@@ -169,7 +169,7 @@ Run service in daemon mode
 ```bash
 ./advanced_echo_service --daemon
 ```
-**Note:** for more information about the program startup parameters, you can run the service with the --help option.  
+**Note:** running the service with option --help you will get more information about the program startup parameters.  
 Tests:
 ```bash
 curl -is "http://localhost:55555/echo/text" -d 'Test data.'
