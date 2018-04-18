@@ -9,7 +9,7 @@
 - [Chapter 5. Web service. Additional](https://github.com/tdv/mif/wiki/Chapter-5)
 
 ## DB
-... in process ...### DB
+... in process ...
 
 ## RPC
 ... in process ...
