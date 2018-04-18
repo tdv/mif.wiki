@@ -111,3 +111,105 @@ private:
 };
 ```
 This is a very simple web service for converting input user-defined data in json format to xml and back.  
+Look again at this code:
+```cpp
+template <typename T>
+using JsonContent = Content<T, Mif::Net::Http::Converter::Content::Json>;
+template <typename T>
+using XmlContent = Content<T, Mif::Net::Http::Converter::Content::Xml>;
+```
+In the previous chapter, the Content class was considered. It was used to simply extract data in the form of a raw string. In the current example, the Content class is used with serializers to extract data from the json and xml formats.  
+Look again at this code:
+```cpp
+using JsonResponse = Result<Mif::Net::Http::Serializer::Json>;
+using XmlResponse = Result<Mif::Net::Http::Serializer::Xml>;
+```
+In this code, you will see a new Result class, which you can use to create a response in the format you need. This class is defined in the WebService class.  
+
+Starting the service
+```bash
+./content_convert_service --daemon
+```
+For testing you should to create data.json file with following content
+```json
+{
+	"name": "Test",
+	"items": [{
+		"type": "Type1",
+		"description": "Description for Type1"
+	}, {
+		"type": "Type2",
+		"description": "Description for Type2"
+	}]
+}
+```
+Test of the conversion from json to xml of the user-defined data structure:
+```bash
+curl -is "http://localhost:55555/convert/json/to/xml" -d @data.json 
+HTTP/1.1 200 OK
+Content-Type: text/xml; charset=UTF-8
+Date: Wed, 18 Apr 2018 09:57:00 GMT
+Content-Length: 326
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Collection>
+	<name><![CDATA[Test]]></name>
+	<items>
+		<item>
+			<type>Type1</type>
+			<description><![CDATA[Description for Type1]]></description>
+		</item>
+		<item>
+			<type>Type2</type>
+			<description><![CDATA[Description for Type2]]></description>
+		</item>
+	</items>
+</Collection>
+```
+Save the response as a data.xml file:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Collection>
+	<name><![CDATA[Test]]></name>
+	<items>
+		<item>
+			<type>Type1</type>
+			<description><![CDATA[Description for Type1]]></description>
+		</item>
+		<item>
+			<type>Type2</type>
+			<description><![CDATA[Description for Type2]]></description>
+		</item>
+	</items>
+</Collection>
+```
+And try again to call the service to convert from xml to json:
+```bash
+curl -is "http://localhost:55555/convert/xml/to/json" -d @data.xml
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+Date: Wed, 18 Apr 2018 10:03:07 GMT
+Content-Length: 184
+
+{
+	"items" : 
+	[
+		{
+			"description" : "Description for Type1",
+			"type" : "Type1"
+		},
+		{
+			"description" : "Description for Type2",
+			"type" : "Type2"
+		}
+	],
+	"name" : "Test"
+}
+```
+Stopping the service:
+```bash
+sudo killall -w content_convert_service
+```
+
+Congratulations. Now you have all the necessary knowledge to process the data in your own web service, created on MIF.  
+
