@@ -164,7 +164,8 @@ Call handler:
 curl "http://host:port/path/hadler?name=John&phones=(212)xxx-xxx;(212)yyy-yyyy"
 ```
 
-Well. Now we are ready to build, run and test the example as a whole. To build and run the example, you can use steps similar to the previous chapters.  
+Well. Now we are ready to build, run and test the example as a whole. To build and run the example, you can do 
+steps similar to the steps from previous chapters.  
 Run service in daemon mode
 ```bash
 ./advanced_echo_service --daemon
