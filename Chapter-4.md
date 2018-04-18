@@ -213,3 +213,5 @@ sudo killall -w content_convert_service
 
 Congratulations. Now you have all the necessary knowledge to process the data in your own web service, created on MIF.  
 
+**All the code you will find in the example** 
+[content_convert_service](https://github.com/tdv/mif/tree/master/examples/_doc/chapters/chapter4/content_convert_service)
