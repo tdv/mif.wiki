@@ -66,10 +66,7 @@ To use reflection you must:
 ```cpp
 #include <mif/reflection/reflect_type.h>
 ```
-- add meta information with macros
- - MIF_REFLECT_BEGIN
- - MIF_REFLECT_FIELD
- - MIF_REFLECT_END
+- add meta information with macros MIF_REFLECT_BEGIN, MIF_REFLECT_FIELD, MIF_REFLECT_END
 - register the added meta information with the macro MIF_REGISTER_REFLECTED_TYPE  
 
 After that you can:
