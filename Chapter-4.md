@@ -29,7 +29,7 @@ namespace Data
 ```
 This is a very simple data structure, but it allows you to demonstrate the work with enums, structs, nested structs and containers.  
 
-The current C++ standard has no  support for reflection. I waited for it on C++ 11/14/17. Well, I made an implementation for this. MIS is metainfo framework. Everything in it is done around the meta-information about user data structures. To use reflection in MIF, you must include one header file and add meta information to your types by macros.  
+The current C++ standard has no  support for reflection. I waited for it on C++ 11/14/17. Well, I made an implementation for this. MIF is metainfo framework. Everything in it is done around the meta-information about user data structures. To use reflection in MIF, you must include one header file and add meta information to your types by macros.  
 
 The following code demonstrate the addition of meta information to types
 ```cpp
