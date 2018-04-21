@@ -180,4 +180,119 @@ namespace CacheService
     }   // namespace Id
 }   // namespace CacheService
 ```
-//TODO:
+Please take a look at the following code. This is the interface definition
+```cpp
+namespace CacheService
+{
+
+    struct IAdmin
+        : public Mif::Service::Inherit<Mif::Service::IService>
+    {
+        virtual Data::StringMap GetProfilesList() const = 0;
+        virtual Data::Profile GetProfile(std::string const &login) const = 0;
+        virtual void SetProfile(Data::Profile const &profile) = 0;
+        virtual void RemoveProfile(std::string const &login) = 0;
+    };
+
+    using IAdminPtr = Mif::Service::TServicePtr<IAdmin>;
+
+}   // namespace CacheService
+```
+Other interfaces of the service are similar to this one. Each implementation can implement one or more interfaces. The most interesting the Data Facade class, which implements the interfaces. Below you will see this class. All implementations of methods will be omitted, the class contains only method definitionsю
+```cpp
+namespace CacheService
+{
+    namespace Detail
+    {
+        namespace
+        {
+
+            class DataFacade
+                : public Mif::Service::Inherit
+                    <
+                        IAuth, IAdmin, ICache
+                    >
+            {
+            public:
+                DataFacade(Mif::Application::IConfigPtr config)
+                {
+                    if (!config)
+                        throw std::invalid_argument{"DataFacade. No config."};
+                    // ...
+                }
+
+            private:
+                //IAuth
+                virtual Data::Session Login(std::string const &login, std::string const &password) override final
+                {
+                    // ...
+                }
+
+                virtual void Logout(Data::ID const &session) override final
+                {
+                    // ...
+                }
+
+                virtual Data::Profile GetSessionProfile(Data::ID const &session) const override final
+                {
+                    // ...
+                }
+
+                //IAdmin
+                virtual Data::StringMap GetProfilesList() const override final
+                {
+                    // ...
+                }
+
+                virtual Data::Profile GetProfile(std::string const &login) const override final
+                {
+                    // ...
+                }
+
+                virtual void SetProfile(Data::Profile const &profile) override final
+                {
+                    // ...
+                }
+
+                virtual void RemoveProfile(std::string const &login) override final
+                {
+                    // ...
+                }
+
+                // ICache
+                virtual std::map<Data::ID, Data::IDs> ListBucketKeys(Data::IDs const &buckets) const override final
+                {
+                    // ...
+                }
+
+                virtual std::string GetData(Data::ID const &bucket, Data::ID const &key) const override final
+                {
+                    // ...
+                }
+
+                virtual void SetData(Data::ID const &bucket, Data::ID const &key,
+                        std::string const &data) override final
+                {
+                    // ...
+                }
+
+                virtual void RemoveData(Data::ID const &bucket, Data::ID const &key) override final
+                {
+                    // ...
+                }
+            };
+
+        }   // namespace
+    }   // namespace Detail
+}   // namespace CacheService
+
+MIF_SERVICE_CREATOR
+(
+    ::CacheService::Id::DataFacade,
+    ::CacheService::Detail::DataFacade,
+    Mif::Application::IConfigPtr
+)
+```
+At the end of the code, you saw a strange macro. This is the definition of the service creator. The entry point to the service. All included files with interfaces contain only service definitions. But many implementations can only be contained in cpp files. This allows you to make a more independent implementation code with deeper encapsulation and reduce compilation time.  
+The MIF_SERVICE_CREATOR macro takes two required parameters and can take several optional parameters passed to the constructor class. The required parameters are the implementation identifier and the implementation itself. The DataFacade class as an optional parameter takes an smart pointer to configuration.  
+// TODO:
