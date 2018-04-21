@@ -295,4 +295,175 @@ MIF_SERVICE_CREATOR
 ```
 At the end of the code, you saw a strange macro. This is the definition of the service creator. The entry point to the service. All included files with interfaces contain only service definitions. But many implementations can only be contained in cpp files. This allows you to make a more independent implementation code with deeper encapsulation and reduce compilation time.  
 The MIF_SERVICE_CREATOR macro takes two required parameters and can take several optional parameters passed to the constructor class. The required parameters are the implementation identifier and the implementation itself. The DataFacade class as an optional parameter takes an smart pointer to configuration.  
+
+All the web service handlers are inherited from the Base class, which contain common methods for all. The Base class is inherited from the WebService class, which is considered more than one time in the previous chapters. Below you will see the code of the most interesting handler
+```cpp
+namespace CacheService
+{
+    namespace Handler
+    {
+        namespace Detail
+        {
+            namespace
+            {
+
+                class Cache
+                    : public Base
+                {
+                public:
+                    Cache(std::string const &prefix)
+                        : Base{prefix}
+                    {
+                        AddHandler("/list", this, &Cache::List);
+                        AddHandler("/get", this, &Cache::Get);
+                        AddHandler("/set", this, &Cache::Set);
+                        AddHandler("/remove", this, &Cache::Remove);
+                    }
+
+                private:
+                    // WebService.Hadlers
+                    Response List(Headers const &headers)
+                    {
+                        auto const profile = CheckPermissions(headers, {Data::Role::User});
+
+                        auto cache = Mif::Service::RootLocator::Get()->Get<ICache>(Id::DataFacade);
+
+                        Data::Api::Response::BucketKeys response;
+
+                        response.meta = GetMeta();
+                        response.data = cache->ListBucketKeys(profile.buckets);
+
+                        return response;
+                    }
+
+                    Response Get(Headers const &headers,
+                                 Prm<Data::ID, Name("bucket")> const &bucket,
+                                 Prm<Data::ID, Name("key")> const &key)
+                    {
+                        auto const profile = CheckPermissions(headers, {Data::Role::User});
+                        CheckId(bucket, key);
+                        CheckBucketId(bucket.Get(), profile.buckets);
+
+                        auto cache = Mif::Service::RootLocator::Get()->Get<ICache>(Id::DataFacade);
+
+                        Data::Api::Response::Data response;
+
+                        response.meta = GetMeta();
+                        response.data = cache->GetData(bucket.Get(), key.Get());
+
+                        return response;
+                    }
+
+                    Response Set(Headers const &headers,
+                                 Prm<Data::ID, Name("bucket")> const &bucket,
+                                 Prm<Data::ID, Name("key")> const &key,
+                                 Content<std::string> const &data)
+                    {
+                        auto const profile = CheckPermissions(headers, {Data::Role::User});
+                        CheckId(bucket, key);
+                        CheckBucketId(bucket.Get(), profile.buckets);
+
+                        auto cache = Mif::Service::RootLocator::Get()->Get<ICache>(Id::DataFacade);
+                        cache->SetData(bucket.Get(), key.Get(), data.Get());
+
+                        Data::Api::Response::Header response;
+
+                        response.meta = GetMeta();
+
+                        return response;
+                    }
+
+                    Response Remove(Headers const &headers,
+                                    Prm<Data::ID, Name("bucket")> const &bucket,
+                                    Prm<Data::ID, Name("key")> const &key)
+                    {
+                        auto const profile = CheckPermissions(headers, {Data::Role::User});
+                        CheckId(bucket, key);
+                        CheckBucketId(bucket.Get(), profile.buckets);
+
+                        auto cache = Mif::Service::RootLocator::Get()->Get<ICache>(Id::DataFacade);
+                        cache->RemoveData(bucket.Get(), key.Get());
+
+                        Data::Api::Response::Header response;
+
+                        response.meta = GetMeta();
+
+                        return response;
+                    }
+
+                    void CheckId(Prm<Data::ID, Name("bucket")> const &bucket,
+                                 Prm<Data::ID, Name("key")> const &key) const
+                    {
+                        if (!bucket)
+                            throw std::invalid_argument{"No \"bucket\" parameter."};
+                        if (bucket.Get().empty())
+                            throw std::invalid_argument{"\"bucket\" must not be empty."};
+
+                        if (!key)
+                            throw std::invalid_argument{"No \"key\" parameter."};
+                        if (key.Get().empty())
+                            throw std::invalid_argument{"\"key\" must not be empty."};
+                    }
+
+                    void CheckBucketId(Data::ID const &bucket, Data::IDs const &buckets) const
+                    {
+                        if (buckets.find(bucket) == std::end(buckets))
+                            throw std::invalid_argument{"You can't working with bucket \"" + bucket + "\"."};
+                    }
+                };
+
+            }   // namespace
+        }   // namespace Detail
+    }   // namespace Handler
+}   // namespace CacheService
+
+MIF_SERVICE_CREATOR
+(
+    ::CacheService::Id::Cache,
+    ::CacheService::Handler::Detail::Cache,
+    std::string
+)
+```
+You can see an implementation that contains all the knowledge from the previous chapters by HTTP request handling. 
+
+In this example, all web handlers are service implementations. And you need to create these implementations using their identifiers. The following code is the main entry point to the application. In it you will see the creation of handlers and their binding to locations, as well as the initialization of the data facade.
+```cpp
+namespace CacheService
+{
+
+    class Application
+        : public Mif::Application::HttpServer
+    {
+    public:
+        using HttpServer::HttpServer;
+
+    private:
+        virtual void Init(Mif::Net::Http::ServerHandlers &handlers) override final
+        {
+            auto config = GetConfig();
+            if (!config)
+                throw std::runtime_error{"No input config."};
+
+            Mif::Service::RootLocator::Get()->Put<Id::DataFacade>(config->GetConfig("data_facade"));
+
+            std::string const authLocation = "/auth";
+            handlers.emplace(authLocation, Mif::Net::Http::MakeWebService<Id::Auth>(authLocation));
+
+            std::string const adminLocation = "/admin";
+            handlers.emplace(adminLocation, Mif::Net::Http::MakeWebService<Id::Admin>(adminLocation));
+
+            std::string const cacheLocation = "/cache";
+            handlers.emplace(cacheLocation, Mif::Net::Http::MakeWebService<Id::Cache>(cacheLocation));
+        }
+    };
+
+}   // namespace CacheService
+
+int main(int argc, char const **argv)
+{
+    return Mif::Application::Run<CacheService::Application>(argc, argv);
+}
+```
+This code does not differ much from the previous applications. However, now to create web service handlers, you must use the MakeWebService function with the implementation ID, and not the implementation.  
+
 // TODO:
