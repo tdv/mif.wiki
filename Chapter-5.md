@@ -25,3 +25,159 @@ The src folder contains common files, such as main.cpp and some others and subfo
 - services - implementations of user-defined interfaces
 - ssrvice/handler - web service handlers
 - version - version information  
+User-defined common structures:
+```cpp
+// data/common.h
+namespace CacheService
+{
+    namespace Data
+    {
+
+        using ID = std::string;
+        using IDs = std::set<ID>;
+        using StringMap = std::map<std::string, std::string>;
+        using Timestamp = boost::posix_time::ptime;
+
+        enum class Role
+        {
+            Admin,
+            User
+        };
+
+        using Roles = std::set<Role>;
+
+        struct Profile
+        {
+            std::string login;
+            std::string password;
+            std::string name;
+            Roles roles;
+            IDs buckets;
+        };
+
+        struct Session
+        {
+            ID id;
+            Timestamp expires;
+        };
+
+    }   // namespace Data
+}   // namespace CacheService
+
+```
+```cpp
+// data/api.h
+namespace CacheService
+{
+    namespace Data
+    {
+        namespace Api
+        {
+            namespace Response
+            {
+
+                struct Status
+                {
+                    std::int32_t code = 0;
+                    std::string message;
+                };
+
+                struct Info
+                {
+                    std::string service;
+                    std::string node;
+                    std::string timestamp;
+                    Status status;
+                };
+
+                struct Header
+                {
+                    Info meta;
+                };
+
+                struct Id
+                {
+                    Info meta;
+                    ID data;
+                };
+
+                struct Data
+                {
+                    Info meta;
+                    std::string data;
+                };
+
+                struct BucketKeys
+                {
+                    Info meta;
+                    std::map<ID, IDs> data;
+                };
+
+                struct Profile
+                {
+                    Info meta;
+                    CacheService::Data::Profile data;
+                };
+
+                struct ProfilesList
+                {
+                    Info meta;
+                    StringMap data;
+                };
+
+            }   // namespace Response
+        }   // namespace Api
+    }   // namespace Data
+}   // namespace CacheService
+```
+To use reflection, we need to add metainformation to user-defined structures  
+```cpp
+// data/meta/common.h
+namespace CacheService
+{
+    namespace Data
+    {
+        namespace Meta
+        {
+
+            MIF_REFLECT_BEGIN(Role)
+                MIF_REFLECT_FIELD(Admin)
+                MIF_REFLECT_FIELD(User)
+            MIF_REFLECT_END()
+
+            MIF_REFLECT_BEGIN(Profile)
+                MIF_REFLECT_FIELD(login)
+                MIF_REFLECT_FIELD(password)
+                MIF_REFLECT_FIELD(name)
+                MIF_REFLECT_FIELD(roles)
+                MIF_REFLECT_FIELD(buckets)
+            MIF_REFLECT_END()
+
+        }   // namespace Meta
+    }   // namespace Data
+}   // namespace CacheService
+
+MIF_REGISTER_REFLECTED_TYPE(CacheService::Data::Meta::Role)
+MIF_REGISTER_REFLECTED_TYPE(CacheService::Data::Meta::Profile)
+```
+For api.h, everything is done as for common.h  
+
+In the previous chapters, I said that the web service and the MIF service are not equivalent. A service is an implementation of a user-defined interface, such as an abstract data structure in the C++ style, and all implementations must have a unique identifier. The id/service.h file contains these identifiers. To create unique identifiers that are independent of the position in the enums, we can use CRC32 from a some string.  
+```cpp
+namespace CacheService
+{
+    namespace Id
+    {
+
+        enum
+        {
+            DataFacade = Mif::Common::Crc32("CacheService.Id.DataFacade"),
+            Auth = Mif::Common::Crc32("CacheService.Id.Auth"),
+            Admin = Mif::Common::Crc32("CacheService.Id.Admin"),
+            Cache = Mif::Common::Crc32("CacheService.Id.Cache")
+        };
+
+    }   // namespace Id
+}   // namespace CacheService
+```
+//TODO:
