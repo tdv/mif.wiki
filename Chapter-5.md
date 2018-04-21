@@ -7,7 +7,7 @@ Now you have all the knowledge necessary to handle HTTP requests. And you are re
 - provide access control for users  
 
 The following code is not simple, but in the future it will give more opportunities to create your own real web services.  
-Project structure:
+Project structure:  
 src  
 |--data  
 |----meta  
@@ -17,4 +17,11 @@ src
 |----handler  
 |--version  
 
-// todo:
+The src folder contains common files, such as main.cpp and some others and subfolders with some included and source files. Subfolders:  
+- data - included files with user-defined data structures
+- data/meta - additional meta-information for reflecting user data
+- id - the services identifiers
+- interface - user-defined interfaces
+- services - implementations of user-defined interfaces
+- ssrvice/handler - web service handlers
+- version - version information  
