@@ -8,31 +8,13 @@ Now you have all the knowledge necessary to handle HTTP requests. And you are re
 
 The following code is not simple, but in the future it will give more opportunities to create your own real web services.  
 Project structure:
-cache_service  
-    |--src  
-        |--data  
-            |--meta  
-      |--api.h  
-      |--common.h  
-    |--api.h  
-    |--common.h  
-  |--id  
-    |--service.h  
-  |--interface  
-    |--iadmin.h  
-    |--iauth.h  
-    |--iacach.h  
-  |--service  
-    |--handler  
-      |--base.h  
-      |--base.cpp  
-      |--admin.cpp  
-      |--auth.cpp  
-      |--cache.cpp  
-    |--data_facade.cpp  
-  |--version  
-    |--version.h.in  
-  |--exception.cpp  
-  |--main.cpp  
+src  
+|--data  
+|----meta  
+|--id  
+|--interface  
+|--service  
+|----handler  
+|--version  
 
 // todo:
