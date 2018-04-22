@@ -198,7 +198,7 @@ namespace CacheService
 
 }   // namespace CacheService
 ```
-Other interfaces of the service are similar to this one. Each implementation can implement one or more interfaces. The most interesting the DataFacade class, which implements the interfaces. Below you will see this class. All implementations of methods will be omitted, the class contains only method definitionsю
+Other interfaces of the service are similar to this one. Each implementation can implement one or more interfaces. The most interesting the DataFacade class, which implements three interfaces. Below you will see this class. All implementations of methods will be omitted, the class contains only method definitionsю
 ```cpp
 namespace CacheService
 {
