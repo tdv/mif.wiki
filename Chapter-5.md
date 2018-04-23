@@ -466,4 +466,4 @@ int main(int argc, char const **argv)
 ```
 This code does not differ much from the previous applications. However, now to create web service handlers, you must use the MakeWebService function with the implementation ID, and not the implementation.  
 
-// TODO: config, run, test, base.exceptions and more, links to ather examples.
+// TODO: config, run, test, base.exceptions and more, links to other examples.
