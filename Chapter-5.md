@@ -543,7 +543,9 @@ Take a look at the above program output. In the header, you see the Set-Cookie. 
 
 **Add users:**
 ```bash
-curl -is "http://localhost:55555/admin/profile/set" -H "Cookie: cache_service_session=205d7e04-75ed-42e8-86b9-abfb20e83ce1;" -d '{"login": "user1", "password": "123", "name": "User 1", "roles": ["User"], "buckets": ["bucket1", "bucket2"]}'  
+curl -is "http://localhost:55555/admin/profile/set" \  
+-H "Cookie: cache_service_session=205d7e04-75ed-42e8-86b9-abfb20e83ce1;" \  
+-d '{"login": "user1", "password": "123", "name": "User 1", "roles": ["User"], "buckets": ["bucket1", "bucket2"]}'  
 
 HTTP/1.1 200 OK
 Content-Type: application/json; charset=UTF-8
@@ -565,7 +567,9 @@ Content-Length: 175
 }
 
 
-curl -is "http://localhost:55555/admin/profile/set" -H "Cookie: cache_service_session=205d7e04-75ed-42e8-86b9-abfb20e83ce1;" -d '{"login": "user2", "password": "321", "name": "User 2", "roles": ["Admin", "User"], "buckets":  ["bucket2"]}'  
+curl -is "http://localhost:55555/admin/profile/set" \  
+-H "Cookie: cache_service_session=205d7e04-75ed-42e8-86b9-abfb20e83ce1;" \  
+-d '{"login": "user2", "password": "321", "name": "User 2", "roles": ["Admin", "User"], "buckets":  ["bucket2"]}'  
 
 HTTP/1.1 200 OK
 Content-Type: application/json; charset=UTF-8
