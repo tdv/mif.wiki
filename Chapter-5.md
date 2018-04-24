@@ -886,4 +886,6 @@ Content-Length: 255
 }
 ```
 
-// TODO: test, base.exceptions and more, links to other examples.
+In the above test service usage protocol, you can see all the operations of data caching and some results of access control. Try the same steps for user2 and compare the results.  
+
+// TODO: base.exceptions and more, links to other examples.
