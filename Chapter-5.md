@@ -690,6 +690,200 @@ Content-Length: 175
 	}
 }
 ```
+**Working with data caching:**
+```bash
+curl -is "http://localhost:55555/auth/login?login=user1&password=123"  
 
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+Set-Cookie: cache_service_session=983b61fb-1108-4c9d-8def-19d0635d9adb; Path=/; Expires=Thu, 26 Apr 2018 10:32:55 GMT;
+Date: Tue, 24 Apr 2018 10:32:55 GMT
+Content-Length: 225
+
+{
+	"data" : "983b61fb-1108-4c9d-8def-19d0635d9adb",
+	"meta" : 
+	{
+		"node" : "localhost",
+		"service" : "cache_service 1.0.0",
+		"status" : 
+		{
+			"code" : 0,
+			"message" : ""
+		},
+		"timestamp" : "20180424T103255"
+	}
+}
+
+curl -is "http://localhost:55555/cache/set?bucket=buchet1&key=test" \  
+-H "Cookie: cache_service_session=983b61fb-1108-4c9d-8def-19d0635d9adb;" \  
+-d 'Test data'  
+
+HTTP/1.1 400 Invalid http request was made
+Connection: close
+Content-Type: application/json; charset=UTF-8
+Date: Tue, 24 Apr 2018 10:34:20 GMT
+Content-Length: 218
+
+{
+	"meta" : 
+	{
+		"node" : "localhost",
+		"service" : "cache_service 1.0.0",
+		"status" : 
+		{
+			"code" : -1,
+			"message" : "You can't working with bucket \"buchet1\"."
+		},
+		"timestamp" : "20180424T103420"
+	}
+}
+
+curl -is "http://localhost:55555/cache/set?bucket=bucket1&key=test" \  
+-H "Cookie: cache_service_session=983b61fb-1108-4c9d-8def-19d0635d9adb;" \  
+-d 'Test data'  
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+Date: Tue, 24 Apr 2018 10:34:36 GMT
+Content-Length: 175
+
+{
+	"meta" : 
+	{
+		"node" : "localhost",
+		"service" : "cache_service 1.0.0",
+		"status" : 
+		{
+			"code" : 0,
+			"message" : ""
+		},
+		"timestamp" : "20180424T103436"
+	}
+}
+
+curl -is "http://localhost:55555/cache/get?bucket=bucket1&key=test" \  
+-H "Cookie: cache_service_session=983b61fb-1108-4c9d-8def-19d0635d9adb;"  
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+Date: Tue, 24 Apr 2018 10:34:52 GMT
+Content-Length: 198
+
+{
+	"data" : "Test data",
+	"meta" : 
+	{
+		"node" : "localhost",
+		"service" : "cache_service 1.0.0",
+		"status" : 
+		{
+			"code" : 0,
+			"message" : ""
+		},
+		"timestamp" : "20180424T103452"
+	}
+}
+
+curl -is "http://localhost:55555/cache/remove?bucket=bucket1&key=test" \  
+-H "Cookie: cache_service_session=983b61fb-1108-4c9d-8def-19d0635d9adb;"  
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+Date: Tue, 24 Apr 2018 10:35:05 GMT
+Content-Length: 175
+
+{
+	"meta" : 
+	{
+		"node" : "localhost",
+		"service" : "cache_service 1.0.0",
+		"status" : 
+		{
+			"code" : 0,
+			"message" : ""
+		},
+		"timestamp" : "20180424T103505"
+	}
+}
+
+curl -is "http://localhost:55555/cache/get?bucket=bucket1&key=test" \  
+-H "Cookie: cache_service_session=983b61fb-1108-4c9d-8def-19d0635d9adb;"  
+
+HTTP/1.1 404 Could not find content for uri
+Connection: close
+Content-Type: application/json; charset=UTF-8
+Date: Tue, 24 Apr 2018 10:35:10 GMT
+Content-Length: 231
+
+{
+	"meta" : 
+	{
+		"node" : "localhost",
+		"service" : "cache_service 1.0.0",
+		"status" : 
+		{
+			"code" : -1,
+			"message" : "Data for bucket \"bucket1\" and key \"test\" not found."
+		},
+		"timestamp" : "20180424T103510"
+	}
+}
+
+curl -is "http://localhost:55555/cache/set?bucket=bucket1&key=test" \  
+-H "Cookie: cache_service_session=983b61fb-1108-4c9d-8def-19d0635d9adb;" \  
+-d 'Test data'  
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+Date: Tue, 24 Apr 2018 10:35:27 GMT
+Content-Length: 175
+
+{
+	"meta" : 
+	{
+		"node" : "localhost",
+		"service" : "cache_service 1.0.0",
+		"status" : 
+		{
+			"code" : 0,
+			"message" : ""
+		},
+		"timestamp" : "20180424T103527"
+	}
+}
+
+curl -is "http://localhost:55555/cache/list" \  
+-H "Cookie: cache_service_session=983b61fb-1108-4c9d-8def-19d0635d9adb;"  
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+Date: Tue, 24 Apr 2018 10:35:41 GMT
+Content-Length: 255
+
+{
+	"data" : 
+	[
+		{
+			"id" : "bucket1",
+			"val" : 
+			[
+				"test"
+			]
+		}
+	],
+	"meta" : 
+	{
+		"node" : "localhost",
+		"service" : "cache_service 1.0.0",
+		"status" : 
+		{
+			"code" : 0,
+			"message" : ""
+		},
+		"timestamp" : "20180424T103541"
+	}
+}
+```
 
 // TODO: test, base.exceptions and more, links to other examples.
