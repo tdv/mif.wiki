@@ -474,9 +474,11 @@ In the above command line, you saw the configuration file and the "--daemon" opt
 The configuration file can be in two formats:
 - xml (default)
 - json  
+
 To use the json configuration file, you must use the "--configformat" option. More about the parameters of the program launch, you can see, running your MIF-based application with the parameter "--help". The configuration file must have two sections:
 - common
 - data  
+
 A "common" section contains general information for starting an application based on MIF. The "data" section contains user data. However, in the "data" section, some MIF application templates contain their information to run. In the example above, the "data" section contains information about running the http server.  
 Take a look at the following configuration file:
 ```xml
