@@ -888,4 +888,7 @@ Content-Length: 255
 
 In the above test service usage protocol, you can see all the operations of data caching and some results of access control. Try the same steps for user2 and compare the results.  
 
-// TODO: base.exceptions and more, links to other examples.
+The Base class has some interesting code that was not considered in this chapter. For example, the OnException method, which allows you to perform custom error handling. You can also see many interesting things in the source code of the example and in other examples, such as [http_cru](https://github.com/tdv/mif/tree/master/examples/http_crud) and [microservices](https://github.com/tdv/mif/tree/master/examples/microservices). They are very close to the real web services that are used in real projects.  
+
+
+**All the code you will find in the example** [cache_service](https://github.com/tdv/mif/tree/master/examples/_doc/chapters/chapter5/cache_service)
