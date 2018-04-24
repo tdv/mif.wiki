@@ -510,7 +510,79 @@ Take a look at the following configuration file:
 </document>
 ```
 This configuration contains a common section and the data section contains information for running the http server and parameters for the user-defined "DataFacade" component,  
-At the beginning of this chapter, it was said that the service should have access control for users. The data_facade section contains an account for the root user.
+At the beginning of this chapter, it was said that the service should have access control for users. The data_facade section contains an account for the root user.  
+
+**Tests.**  
+When testing we'll login as root, add a couple of users with different permissions, and from each user we will try to cache the data.  
+
+**Login:**
+```bash
+curl -is "http://localhost:55555/auth/login?login=root&password=qwerty"
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+Set-Cookie: cache_service_session=205d7e04-75ed-42e8-86b9-abfb20e83ce1; Path=/; Expires=Thu, 26 Apr 2018 10:04:04 GMT;
+Date: Tue, 24 Apr 2018 10:04:04 GMT
+Content-Length: 225
+
+{
+	"data" : "205d7e04-75ed-42e8-86b9-abfb20e83ce1",
+	"meta" : 
+	{
+		"node" : "localhost",
+		"service" : "cache_service 1.0.0",
+		"status" : 
+		{
+			"code" : 0,
+			"message" : ""
+		},
+		"timestamp" : "20180424T100404"
+	}
+}
+```
+Take a look at the above program output. In the header, you see the Set-Cookie. This is the "Cookie" that you will use in all of the following requests.  
+
+**Add users:**
+```bash
+curl -is "http://localhost:55555/admin/profile/set" -H "Cookie: cache_service_session=205d7e04-75ed-42e8-86b9-abfb20e83ce1;" -d '{"login": "user1", "password": "123", "name": "User 1", "roles": ["User"], "buckets": ["bucket1", "bucket2"]}'
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+Date: Tue, 24 Apr 2018 10:14:01 GMT
+Content-Length: 175
+
+{
+	"meta" : 
+	{
+		"node" : "localhost",
+		"service" : "cache_service 1.0.0",
+		"status" : 
+		{
+			"code" : 0,
+			"message" : ""
+		},
+		"timestamp" : "20180424T101401"
+	}
+}
+
+
+curl -is "http://localhost:55555/admin/profile/set" -H "Cookie: cache_service_session=205d7e04-75ed-42e8-86b9-abfb20e83ce1;" -d '{"login": "user2", "password": "321", "name": "User 2", "roles": ["Admin", "User"], "buckets": ["bucket2"]}'HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+Date: Tue, 24 Apr 2018 10:15:26 GMT
+Content-Length: 175
+
+{
+	"meta" : 
+	{
+		"node" : "localhost",
+		"service" : "cache_service 1.0.0",
+		"status" : 
+		{
+			"code" : 0,
+			"message" : ""
+		},
+		"timestamp" : "20180424T101526"
+	}
+}
+```
 
 
 // TODO: test, base.exceptions and more, links to other examples.
