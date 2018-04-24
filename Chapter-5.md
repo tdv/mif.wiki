@@ -668,7 +668,7 @@ Content-Length: 339
 	}
 }
 ```
-**Logout under root user account:**  
+**Logout from the root user account:**  
 ```bashcurl -is "http://localhost:55555/auth/logout" \  
 -H "Cookie: cache_service_session=205d7e04-75ed-42e8-86b9-abfb20e83ce1;"HTTP/1.1 200 OK  
 
