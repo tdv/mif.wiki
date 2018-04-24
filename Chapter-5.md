@@ -590,6 +590,106 @@ Content-Length: 175
 	}
 }
 ```
+**List of users:**  
+```bash
+er5/cache_service/bin$ curl -is "http://localhost:55555/admin/profile/list" \  
+-H "Cookie: cache_service_session=205d7e04-75ed-42e8-86b9-abfb20e83ce1;"  
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+Date: Tue, 24 Apr 2018 10:22:38 GMT
+Content-Length: 333
+
+{
+	"data" : 
+	[
+		{
+			"id" : "root",
+			"val" : "Root"
+		},
+		{
+			"id" : "user1",
+			"val" : "User 1"
+		},
+		{
+			"id" : "user2",
+			"val" : "User 2"
+		}
+	],
+	"meta" : 
+	{
+		"node" : "localhost",
+		"service" : "cache_service 1.0.0",
+		"status" : 
+		{
+			"code" : 0,
+			"message" : ""
+		},
+		"timestamp" : "20180424T102238"
+	}
+}
+```
+**Get user account by login:**
+```bash
+curl -is "http://localhost:55555/admin/profile/get?login=user1" \  
+-H "Cookie: cache_service_session=205d7e04-75ed-42e8-86b9-abfb20e83ce1;"  
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+Date: Tue, 24 Apr 2018 10:25:08 GMT
+Content-Length: 339
+
+{
+	"data" : 
+	{
+		"buckets" : 
+		[
+			"bucket1",
+			"bucket2"
+		],
+		"login" : "user1",
+		"name" : "User 1",
+		"password" : "123",
+		"roles" : 
+		[
+			"User"
+		]
+	},
+	"meta" : 
+	{
+		"node" : "localhost",
+		"service" : "cache_service 1.0.0",
+		"status" : 
+		{
+			"code" : 0,
+			"message" : ""
+		},
+		"timestamp" : "20180424T102508"
+	}
+}
+```
+**Logout under root user account:**  
+```bashcurl -is "http://localhost:55555/auth/logout" \  
+-H "Cookie: cache_service_session=205d7e04-75ed-42e8-86b9-abfb20e83ce1;"HTTP/1.1 200 OK  
+
+Content-Type: application/json; charset=UTF-8
+Date: Tue, 24 Apr 2018 10:27:51 GMT
+Content-Length: 175
+
+{
+	"meta" : 
+	{
+		"node" : "localhost",
+		"service" : "cache_service 1.0.0",
+		"status" : 
+		{
+			"code" : 0,
+			"message" : ""
+		},
+		"timestamp" : "20180424T102751"
+	}
+}
+```
 
 
 // TODO: test, base.exceptions and more, links to other examples.
