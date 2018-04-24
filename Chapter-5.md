@@ -466,4 +466,49 @@ int main(int argc, char const **argv)
 ```
 This code does not differ much from the previous applications. However, now to create web service handlers, you must use the MakeWebService function with the implementation ID, and not the implementation.  
 
-// TODO: config, run, test, base.exceptions and more, links to other examples.
+**Service starting:**
+```bash
+./cache_service --config=../config/config.xml --daemon
+```
+In the above command line, you saw the configuration file and the "--daemon" option, Using the MIF application framework, you have the ability to run your own MIF-based application with a configuration from file. The optional parameter "--daemon" takes precedence over the configuration from the file and can be used to start the service in daemon mode.  
+The configuration file can be in two formats:
+- xml (default)
+- json  
+To use the json configuration file, you must use the "--configformat" option. More about the parameters of the program launch, you can see, running your MIF-based application with the parameter "--help". The configuration file must have two sections:
+- common
+- data  
+A "common" section contains general information for starting an application based on MIF. The "data" section contains user data. However, in the "data" section, some MIF application templates contain their information to run. In the example above, the "data" section contains information about running the http server.  
+Take a look at the following configuration file:
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<document>
+    <common>
+        <daemon>0</daemon>
+        <log>
+            <level>4</level>
+            <dir>.</dir>
+            <pattern>log_%5N.log</pattern>
+        </log>
+    </common>
+    <data>
+        <server>
+            <host>0.0.0.0</host>
+            <port>55555</port>
+            <workers>8</workers>
+            <timeout>10000000</timeout>
+        </server>
+        <data_facade>
+            <root>
+                <login>root</login>
+                <password>qwerty</password>
+                <name>Root</name>
+            </root>
+        </data_facade>
+    </data>
+</document>
+```
+This configuration contains a common section and the data section contains information for running the http server and parameters for the user-defined "DataFacade" component,  
+At the beginning of this chapter, it was said that the service should have access control for users. The data_facade section contains an account for the root user.
+
+
+// TODO: test, base.exceptions and more, links to other examples.
