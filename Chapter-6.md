@@ -51,4 +51,8 @@ The above code is part of the sample phone book service. This method inserts a n
 
 You will find all the code in example [phonebook_service](https://github.com/tdv/mif/tree/master/examples/_doc/chapters/chapter6/phonebook_service).  
 
-This example contains two implementations of the IStorage interface for storing data in a file or PostgreSQL. The implementation is selected in the configuration file.
+This example contains two implementations of the IStorage interface for storing data in a file or PostgreSQL. The implementation is selected in the configuration file.  
+
+Currently, MIF has an implementation for SQLite and PostgreSQL databases. In addition to the above example, you can see more about SQLite and PostgreSQL support in example [db_client](https://github.com/tdv/mif/tree/master/examples/db_client).  
+
+_**Congratulations! Now you can create full-featured web services with database support. This is all you need to create your own MIF-based web services.**_
