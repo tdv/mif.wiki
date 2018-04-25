@@ -8,8 +8,8 @@
 - [Chapter 4. Web service. Content processing](https://github.com/tdv/mif/wiki/Chapter-4)
 - [Chapter 5. Web service. Additional](https://github.com/tdv/mif/wiki/Chapter-5)
 
-## DB
-... in process ...
+## Database support in C++
+- [Chapter 6. Database support in MIF](https://github.com/tdv/mif/wiki/Chapter-6)
 
 ## RPC
 ... in process ...
